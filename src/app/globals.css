@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-brand-light text-brand-dark font-sans;
+  }
+  h1, h2, h3, h4 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white rounded-2xl shadow-sm border border-brand-cream p-5;
+  }
+  .btn-primary {
+    @apply bg-brand-gold text-white px-6 py-3 rounded-xl font-medium hover:bg-brand-accent transition-colors;
+  }
+  .btn-secondary {
+    @apply bg-brand-cream text-brand-brown px-6 py-3 rounded-xl font-medium hover:bg-brand-gold hover:text-white transition-colors;
+  }
+}
+
+/* Typing animation */
+@keyframes bounce-dot {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-4px); }
+}
+.typing-dot {
+  animation: bounce-dot 1.4s infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* Smooth page transitions */
+.page-enter {
+  animation: fadeIn 0.3s ease-in-out;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
